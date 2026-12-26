@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.24)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(TeeWeaveCounter LANGUAGES CXX)
+  add_library(tw_sdk INTERFACE)
+  target_include_directories(tw_sdk INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/../include")
+endif()
+add_library(TwCounter SHARED plugin.cpp)
+target_link_libraries(TwCounter PRIVATE tw_sdk)
+target_compile_features(TwCounter PRIVATE cxx_std_17)
+set_target_properties(TwCounter PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+set_property(TARGET TwCounter APPEND PROPERTY LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/manifest.ini")
+add_custom_command(TARGET TwCounter POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+  "${CMAKE_CURRENT_SOURCE_DIR}/manifest.ini" "$<TARGET_FILE_DIR:TwCounter>/manifest.ini")
