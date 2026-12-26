@@ -1,0 +1,3 @@
+# Windows 上克隆后也要保留安装包中脚本的字节和 SHA-256。
+*.luau text eol=lf
+catalog.csv -text whitespace=cr-at-eol
